@@ -68,8 +68,9 @@ a:hover {
 
 a:focus-visible,
 button:focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--blue-600);
   outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
 }
 
 .site-shell {
@@ -724,8 +725,9 @@ p {
 }
 
 .timeline-block:focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--blue-600);
   outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
 }
 
 .timeline-icon {
@@ -2217,3 +2219,16 @@ a[target="_blank"] {
   .plans-roadmap .plan-card:is(:hover, :focus-within) .plan-icon .icon{animation:none !important; opacity:1 !important; transform:none !important; transition:none !important;}
   .plans-roadmap .plan-illustration *{animation:none !important; transform:none !important; opacity:1 !important;}
   .roadmap-progress-dot{transform:translateX(-50%) !important;}}
+
+html { overflow-x: clip; }
+
+.languages a,
+.site-footer .languages a,
+.contact-document .site-header .languages a,
+.contact-document .mobile-menu .languages a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}

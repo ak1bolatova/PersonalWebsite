@@ -1,24 +1,11 @@
 const portfolioData = {
     FULL_NAME: { kk: 'Болатова Ақниет', ru: 'Болатова Акниет', en: 'Bolatova Akniyet' },
     UNIVERSITY_NAME: { kk: 'ҚБТУ', ru: 'КБТУ', en: 'KBTU' },
-    MAJOR: { kk: 'Aқпараттық жүйе', ru: 'Информационные системы', en: 'Information Systems' },
-    HIGH_SCHOOL: { kk: ' Алматы қаласы Білім басқармасының «М. Базарбаев атындағы №138 гимназия» КММ', ru: 'КГУ «Гимназия №138 имени М. Базарбаева» Управления образования города Алматы.', en: 'MSI "Gymnasium No. 138 named after M. Bazarbayev' },
     EMAIL: 'bolatovakniyet07@gmail.com',
-    PROFILE_URL: '',
-    SUBJECT_1: { kk: '', ru: '', en: '' },
-    SUBJECT_2: { kk: '', ru: '', en: '' },
-    INTEREST_1: { kk: '', ru: '', en: '' },
-    ACHIEVEMENT_1: { kk: '', ru: '', en: '' },
-    ACTIVITY_1: { kk: '', ru: '', en: '' },
-    PROJECT_1_TITLE: { kk: '', ru: '', en: '' },
-    PROJECT_1_DESCRIPTION: { kk: '', ru: '', en: '' },
     PROJECT_1_URL: 'https://github.com/ak1bolatova/University-System',
     PROJECT_2_URL: 'https://github.com/wdev913-commits/GOtel',
     PROJECT_3_URL: 'https://github.com/theernar/Aza-Market',
-    PLAN_1: { kk: '', ru: '', en: '' },
-    PLAN_2: { kk: '', ru: '', en: '' }   ,
-    STUDY_YEAR: 3,
-    GITHUB_URL: ' https://github.com/ak1bolatova',
+    GITHUB_URL: 'https://github.com/ak1bolatova',
     LINKEDIN_URL: 'https://www.linkedin.com/in/akniyet-bolatova-9493bb325/',
     TELEGRAM_QR_URL: '../assets/img/telegram-qr-cropped.png',
 };
@@ -379,6 +366,14 @@ document.addEventListener('DOMContentLoaded', () => {
         closer?.addEventListener('click', close);
         document.addEventListener('keydown', event => {
             if (event.key === 'Escape' && !menu.hidden) close();
+            if (event.key === 'Tab' && !menu.hidden) {
+                const items = Array.from(menu.querySelectorAll('a[href], button')).filter(el => el.offsetParent !== null);
+                if (!items.length) return;
+                const first = items[0], last = items[items.length - 1];
+                if (!menu.contains(document.activeElement)) { event.preventDefault(); first.focus(); }
+                else if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+                else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+            }
         });
     }
 });
